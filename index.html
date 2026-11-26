@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editable Payment Screen</title>
+<style>
+
+
+.bank-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.action-image {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+
+.date {
+  margin-bottom: 8px;
+}
+
+
+.cashback {
+  display: block !important;
+  width: 100%;
+  margin: 8px 0 22px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+.cashback-image {
+  display: block !important;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  left: -1px;
+}
+
+.paytm-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+
+
+.copy-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: inline-block;
+  margin-left: 0px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+
+.from {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.from-sbi-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+
+  *{box-sizing:border-box}
+  body{margin:0;background:#f1f2f7;font-family:Arial,Helvetica,sans-serif;color:#172033}
+  .screen{width:100%;max-width:719px;min-height:1599px;margin:0 auto;background:#f1f2f7;overflow:hidden;position:relative;padding:18px 47px 30px}
+  [contenteditable="true"]{outline:1px dashed transparent;border-radius:3px;cursor:text}
+  [contenteditable="true"]:focus{outline-color:#7c8cff;background:#fffef0}
+  .status{height:40px;display:flex;align-items:center;gap:8px;font-size:17px;color:#30343b;padding:0 0 10px}
+  .status .right{margin-left:auto;font-size:12px;letter-spacing:.3px}
+  .header{display:flex;align-items:center;gap:16px;margin:30px 8px 34px}
+  .back{font-size:35px;color:#667080;width:24px;line-height:1}
+  .avatar{height:72px;width:72px;border-radius:14px;background:#ffead9;display:flex;align-items:center;justify-content:center;color:#8c3d1d;font-size:29px;font-weight:bold;border:2px solid #fff}
+  .name{font-size:27px;margin-bottom:7px}
+  .handle{font-size:21px;color:#687181}
+  .help{margin-left:auto;background:#fff;border-radius:18px;padding:18px 21px;font-size:23px;white-space:nowrap}
+  .card{background:#fff;border-radius:38px;padding:44px 42px 32px;box-shadow:0 1px 1px #d9d9df;margin-bottom:48px}
+  .amount-row{display:flex;align-items:center;justify-content:space-between}
+  .amount{font-size:79px;font-weight:750;letter-spacing:-3px;line-height:1.05}
+  .success{width:120px;height:120px;background:linear-gradient(#42f000,#18c900);border:5px solid #7cff58;box-shadow:inset 0 0 0 4px #27d414;border-radius:12px;color:white;display:flex;align-items:center;justify-content:center;font-size:72px;text-shadow:0 2px 3px #777}
+  .subtitle{font-size:23px;color:#4f596b;margin-top:5px}
+  .date{font-size:23px;color:#4f596b;margin-top:8px}
+  
+  .cash-icon{font-size:32px}
+  .field-label{font-size:22px;color:#78808e;margin:19px 0 13px}
+  .field-value{font-size:25px;display:flex;align-items:center;gap:14px;overflow-wrap:anywhere}
+  .small-icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:#15a5cf;font-size:25px;flex-shrink:0}
+  .copy{font-size:25px;color:#737b87;margin-left:0}
+  .payment-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .limit{color:#5144dc;text-decoration:underline;text-underline-offset:9px;font-weight:bold;font-size:24px;white-space:nowrap}
+  .dashed{border-top:2px dashed #e2e3e7;margin:46px 0 30px}
+  .actions{display:flex;align-items:center;justify-content:center;gap:28px;font-size:25px;font-weight:bold}
+  .action{display:flex;align-items:center;gap:18px}
+  .separator{height:38px;border-left:1px solid #d7d9df}
+  .history{background:#fff;border-radius:32px;padding:37px 41px 30px;min-height:420px}
+  .history h2{font-size:30px;margin:0 0 32px}
+  .month{font-size:23px;margin:0 0 32px 7px}
+  .transaction{display:flex;align-items:center;gap:25px;margin:0 0 58px}
+  .send-icon{width:72px;height:72px;background:#4a38f4;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:39px;flex-shrink:0}
+  .trans-main{font-size:27px}
+  .trans-date{font-size:22px;color:#707887;margin-top:17px}
+  .trans-right{margin-left:auto;text-align:right;align-self:center}
+  .trans-amount{font-size:31px;font-weight:bold}
+  .from{font-size:22px;color:#697384;margin-top:12px;white-space:nowrap}
+  .bottom-buttons{display:flex;gap:32px;position:sticky;bottom:18px;margin-top:5px}
+  .bottom-buttons button{height:116px;border-radius:19px;border:2px solid #d9d9e0;background:#fff;flex:1;font-size:30px;font-weight:bold;color:#414a5b}
+  .bottom-buttons button.done{background:#a8ed78;border-color:#a8ed78}
+  .hint{text-align:center;color:#78808e;font-size:13px;margin-top:10px}
+  @media(max-width:520px){
+    .screen{padding:12px 16px;min-height:100vh}
+    .header{margin:20px 0 24px;gap:10px}
+    .avatar{width:52px;height:52px}
+    .name{font-size:20px}.handle{font-size:14px}.help{font-size:16px;padding:12px}
+    .card{padding:28px 22px;border-radius:28px;margin-bottom:24px}
+    .amount{font-size:52px}.success{width:78px;height:78px;font-size:48px}
+    .subtitle,.date,.field-label{font-size:16px}.cashback{font-size:15px}
+    .field-value{font-size:17px}.limit{font-size:16px}
+    .dashed{margin:30px 0 22px}.actions{font-size:17px;gap:12px}
+    .history{padding:25px 22px}.history h2{font-size:23px}.month{font-size:17px}
+    .send-icon{width:52px;height:52px;font-size:28px}.trans-main{font-size:19px}.trans-date,.from{font-size:15px}.trans-amount{font-size:22px}
+    .bottom-buttons{gap:12px}.bottom-buttons button{height:72px;font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="status">
+    <span contenteditable="true">11:52</span><span>◆</span>
+    <span class="right" contenteditable="true">6.01 KB/s　ᛒ　Vo LTE　4G+　▮▮　68%</span>
+  </div>
+  <div class="header">
+    <div class="back" contenteditable="true">‹</div>
+    <div class="avatar" contenteditable="true">K</div>
+    <div>
+      <div class="name" contenteditable="true">K Nanaji</div>
+      <div class="handle" contenteditable="true">paytm.s2edsus@pty</div>
+    </div>
+    <div class="help" contenteditable="true">▤ Help</div>
+  </div>
+
+  <section class="card">
+    <div class="amount-row">
+      <div class="amount" contenteditable="true">₹250</div>
+      <div class="success" contenteditable="true">✓</div>
+    </div>
+    <div class="subtitle" contenteditable="true">Payment Successful</div>
+    
+<div class="date" contenteditable="true">
+  September 15 at 9:23 AM
+</div>
+
+<div class="cashback">
+  <img src="asset/cash.png"
+       alt="You have earned 0.7% cashback"
+       class="cashback-image" />
+</div>
+
+
+    <div class="field-label" contenteditable="true">Paid to:</div>
+    
+<div class="field-value">
+  <img src="asset/transection.png"
+       alt="Transaction Logo"
+       class="paytm-logo" />
+  <span contenteditable="true">paytm.s2edsus@pty</span>
+</div>
+
+
+    <div class="field-label" contenteditable="true">UPI Reference ID</div>
+    
+<div class="field-value">
+  <span contenteditable="true">662471372490</span>
+  <img src="asset/copy.png" alt="Copy" class="copy-logo" />
+</div>
+
+
+    
+
+<div class="field-label" contenteditable="true">
+  Payment method
+</div>
+
+<div class="payment-row">
+  <div class="field-value">
+    <img src="asset/sbi.png" alt="SBI Logo" class="bank-logo" />
+    <span contenteditable="true">SBI CC XX15</span>
+  </div>
+  <div class="limit" contenteditable="true">Check limit</div>
+</div>
+
+
+
+    <div class="dashed"></div>
+    <div class="actions">
+      <div class="action">
+    <img src="asset/view.png" alt="View more" class="action-image" />
+  </div>
+      <div class="separator"></div>
+      <img src="asset/share.png" alt="View more" class="action-image" />
+    </div>
+  </section>
+
+  <section class="history">
+    <h2 contenteditable="true">Past Transactions</h2>
+    <div class="month" contenteditable="true">September '26</div>
+    <div class="transaction">
+      <div class="send-icon" contenteditable="true">↗</div>
+      <div>
+        <div class="trans-main" contenteditable="true">You Sent</div>
+        <div class="trans-date" contenteditable="true">15th Sep · 9:23 AM</div>
+      </div>
+      <div class="trans-right">
+        <div class="trans-amount" contenteditable="true">₹250</div>
+        <div class="from" contenteditable="true">From　<img src="asset/sbi.png" alt="SBI Logo" class="from-sbi-logo" /></div>
+      </div>
+    </div>
+    <div class="transaction">
+      <div class="send-icon" contenteditable="true">↗</div>
+      <div>
+        <div class="trans-main" contenteditable="true">You Sent</div>
+        <div class="trans-date" contenteditable="true">14th Sep · 8:12 PM</div>
+      </div>
+      <div class="trans-right">
+        <div class="trans-amount" contenteditable="true">₹50</div>
+        <div class="from" contenteditable="true">From　<img src="asset/sbi.png" alt="SBI Logo" class="from-sbi-logo" /></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-buttons">
+    <button type="button" onclick="this.textContent='Pay again'; alert('Demo button — no payment will be made.');">Pay again</button>
+    <button class="done" type="button" onclick="alert('Demo button only.');">Done</button>
+  </div>
+  <div class="hint">Editable mock-up for design/demo use — click any text to edit it.</div>
+</div>
+</body>
+</html>
